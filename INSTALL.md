@@ -28,6 +28,10 @@ The `git-guard` plugin blocks destructive git verbs at the tool boundary before 
 Override it by prefixing a command with `OPENCODE_GIT_GUARD=0` or ending it with `# git-guard: allow`.
 It is accident protection, not a security control.
 
+## Clipboard On Idle
+
+The `clipboard-on-idle` plugin makes `/engineer-prompt` copy its output every time. It arms when the command runs, then on session idle copies the last assistant text part, which the command requires to be the prompt alone. The model never runs a clipboard command, so the copy cannot be skipped. Set `OPENCODE_CLIPBOARD` to override the clipboard command, for example `OPENCODE_CLIPBOARD="tee /tmp/clip.txt"`.
+
 ## Scripted Install (Recommended)
 
 Run the installer from the plugin checkout:

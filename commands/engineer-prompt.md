@@ -11,7 +11,7 @@ Turn `$ARGUMENTS` into one ready-to-use prompt. This command is explicit-invocat
 - Read-only on the repo; delegate all fact-finding to `task`.
 - Never pin a model; polish is model-agnostic.
 - One prompt out; write a file only when asked.
-- Always copy the final prompt to the clipboard before handing off.
+- End with the prompt alone. The final text part of your message is copied to the clipboard by the `clipboard-on-idle` plugin, so never run a clipboard command yourself.
 - Plain punctuation, no em dashes, arrows, or smart quotes.
 - The emitted prompt names the goal, an effort budget, and the verify command. If the user's request lacks any of the three, ask for the missing one before emitting.
 
@@ -49,4 +49,6 @@ Run the structural checklist: destination classified, template complete, every l
 
 ## Step 6: Hand Off
 
-Print the prompt. Always copy the final prompt to the clipboard (`pbcopy` on macOS, `clip.exe` on Windows, `xclip -selection clipboard` on Linux) and confirm it was copied. This copy is mandatory on every run, including when the destination is a user-facing prompt or a written file. Only claim success if the clipboard command actually ran. If it is missing or fails, print the prompt as plain copyable text and say the copy did not happen. If it is a recurring workflow, suggest routing it to `create-spec` or `customize-opencode`. For cross-session work, suggest the `write-handoff` skill. Name load-bearing decisions for the operator to index by ID; never write the `docs/discovery/` index yourself.
+Make the engineered prompt the last text part of your final message, with nothing after it. The `clipboard-on-idle` plugin copies that last text part to the clipboard on every run, including a user-facing prompt or a written file, so the copy is automatic. Do not run `pbcopy` or any other clipboard command, and do not claim a clipboard result the plugin has not confirmed.
+
+Put anything else before the prompt, in an earlier text part or an earlier message: a suggestion to route a recurring workflow to `create-spec` or `customize-opencode`, a `write-handoff` suggestion for cross-session work, and load-bearing decisions for the operator to index by ID. Never write the `docs/discovery/` index yourself. If this command runs outside OpenCode, where the plugin is absent, copy the final prompt yourself (`pbcopy` on macOS, `clip.exe` on Windows, `xclip -selection clipboard` on Linux) and only claim success if the command actually ran.
