@@ -5,6 +5,10 @@ Scope tokens: docs/notes, plugin/agents, plugin/architecture, plugin/skills
 
 ## Entries
 
+- D-20261108-04 | 2026-11-08 | [trap] | plugin/architecture | ~/.config/opencode/scripts can be a symlink to the repo, so install.sh self-copies error under set -e; guard with cmp -s | scripts/install.sh:78
+- D-20261108-03 | 2026-11-08 | [decision] | plugin/architecture | context-curator and system-fixer stay separate agents; maintain-system gates fixer to confirmed faults or 2+ recurrences | agents/roles/system-fixer.md:26
+- D-20261108-02 | 2026-11-08 | [decision] | plugin/architecture | maintain-system is command-only and invocation-only: no skill, no scheduler, task set in ~/.config/opencode/maintain-tasks.yaml | commands/maintain-system.md:1
+- D-20261108-01 | 2026-11-08 | [decision] | plugin/architecture | engineer-prompt copies deterministically: clipboard-on-idle copies the final assistant text on session idle, so no model pbcopy step to skip | plugins/clipboard-on-idle.js:1
 - D-20261101-15 | 2026-11-01 | [trap] | plugin/architecture | OpenCode invokes every plugin export as a plugin, so helper exports must accept context and return empty hooks | plugins/git-guard.js:68
 - D-20261101-14 | 2026-11-01 | [decision] | plugin/architecture | Stale-session guard: 2h idle and 150k context aborts once at zero cost, writes a noReply note, resend overrides | plugins/stale-session-guard.js
 - D-20261101-13 | 2026-11-01 | [decision] | plugin/architecture | Added a plugins/ dir, copied by install.sh, with git-guard (blocks destructive git verbs, OPENCODE_GIT_GUARD=0 override) | plugins/git-guard.js
@@ -34,11 +38,6 @@ Scope tokens: docs/notes, plugin/agents, plugin/architecture, plugin/skills
 - D-20261017-03 | 2026-10-17 | [trap] | plugin/agents | Read denies gate only the read tool, and bash and grep skip them, so treat the list as accident protection | INSTALL.md:118
 - D-20261017-02 | 2026-10-17 | [decision] | plugin/agents | Roles no longer set read. Agent rules append after global and last-match wins, so role read allow would nullify global denies | agents/roles/chief.md:6
 - D-20261017-01 | 2026-10-17 | [decision] | plugin/architecture | Hold OpenCode 1.19.3: V1 patches ship same-day. V2 ignores subagent_depth and compaction.prune, and the DB migration blocks downgrade | https://opencode.ai/v2/docs/migrate-v1
-- D-20261011-01 | 2026-10-11 | [decision] | plugin/architecture | Redteam audit found only photo-generator droppable. All other merge/drop proposals refuted by deliberate contracts | docs/rulebook/roster.md
-- D-20261011-02 | 2026-10-11 | [decision] | plugin/agents | Demoted photo-generator to a /photo-generator command plus docs/rulebook/photo-generator.md. Dropped from crew and models.yaml | commands/photo-generator.md
-- D-20261011-03 | 2026-10-11 | [decision] | plugin/architecture | chief.md trimmed 92->85: dropped AGENTS.md-duplicate lines. Offloaded loop triage and memory format to operator-detail.md | docs/rulebook/operator-detail.md
-- D-20261011-04 | 2026-10-11 | [decision] | plugin/architecture | Added apply-models.py --check for generated-agent drift and wired it into check.sh | scripts/apply-models.py
 - D-20261011-05 | 2026-10-11 | [decision] | plugin/architecture | install.sh drops an explicit list of plugin commands renamed or removed across versions, and grill.md removed after the redteam rename | scripts/install.sh
 - D-20261011-06 | 2026-10-11 | [outcome] | plugin/architecture | Runtime-cost redteam converged: 33 findings, no live spend leak. Always-loaded duplication cut | docs/critique/2026-10-11_PluginRuntimeCost.md
-- D-20261011-07 | 2026-10-11 | [decision] | plugin/architecture | Hardened model config: model-id allowlist plus sample gate. Repo models.yaml is the single source, and install backup retention keeps the newest 3 | scripts/apply-models.py
 
