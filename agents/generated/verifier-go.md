@@ -2,7 +2,7 @@
 description: PASS/FAIL verification agent that proves claims by executing commands;
   read-only on code.
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash
+model: opencode-go/kimi-k3.1-pro
 options:
   reasoningEffort: high
 permission:

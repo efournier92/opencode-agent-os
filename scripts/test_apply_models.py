@@ -208,11 +208,14 @@ class TestApplyModels(unittest.TestCase):
             14 * len(self.profiles),
         )
 
-    def test_go_profile_excludes_glm_5_3(self):
-        # 2026-11-01: the go profile runs only deepseek-v4.1-flash and
-        # glm-5.3-flash; the flagship glm-5.3 was retired from it.
+    def test_go_profile_uses_no_glm(self):
+        # 2026-11-30: GLM-5.3 ties DeepSeek at 32 on the AA index and costs
+        # more per task, and GLM-5.3-Flash is worse, so the go profile runs
+        # DeepSeek plus Kimi K3.1 Pro only.
         for role, model in self.profiles["go"]["roles"].items():
-            self.assertNotEqual(model, "opencode-go/glm-5.3", role)
+            self.assertFalse(
+                model.startswith("opencode-go/glm"), f"{role}: {model}"
+            )
 
     def test_malformed_model_ids_fail(self):
         for bad_id in ("ollama/", "a/b/c", "noshape", "ollama/qwen3:v2:extra"):

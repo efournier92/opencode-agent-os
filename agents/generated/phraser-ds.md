@@ -4,7 +4,7 @@ description: Riffing partner that returns distinct, ranked ways to say a phrase,
 mode: subagent
 model: deepseek/deepseek-flash
 options:
-  reasoningEffort: high
+  reasoningEffort: low
 permission:
   edit: deny
   glob: allow

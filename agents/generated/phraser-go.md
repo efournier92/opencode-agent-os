@@ -2,9 +2,9 @@
 description: Riffing partner that returns distinct, ranked ways to say a phrase, sentiment,
   or sentence, with the top pick flagged.
 mode: subagent
-model: opencode-go/glm-5.3-flash
+model: opencode-go/gemini-4-argon
 options:
-  reasoningEffort: high
+  reasoningEffort: low
 permission:
   edit: deny
   glob: allow

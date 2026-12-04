@@ -4,7 +4,7 @@ description: Riffing partner that returns distinct, ranked ways to say a phrase,
 mode: subagent
 model: zai-coding-plan/glm-5.3
 options:
-  reasoningEffort: high
+  reasoningEffort: low
 permission:
   edit: deny
   glob: allow

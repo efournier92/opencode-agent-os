@@ -2,7 +2,7 @@
 description: Riffing partner that returns distinct, ranked ways to say a phrase, sentiment, or sentence, with the top pick flagged.
 mode: subagent
 options:
-  reasoningEffort: high
+  reasoningEffort: low
 permission:
   edit: deny
   glob: allow

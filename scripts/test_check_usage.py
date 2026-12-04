@@ -18,6 +18,7 @@ from unittest import mock
 
 SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
+import pricing  # noqa: E402
 import usage_archive  # noqa: E402
 
 SCRIPT = SCRIPTS / "check_usage.py"
@@ -78,6 +79,14 @@ class TestCheckUsage(unittest.TestCase):
                 code = check_usage.main()
         return code, out.getvalue()
 
+    def tokens_for_usd(self, mid, usd):
+        """Input tokens whose list cost equals `usd` for model `mid`."""
+        price_in = pricing.PRICES[mid][0]
+        return int(usd / price_in * 1_000_000)
+
+    def monthly_limit(self, mid):
+        return pricing.PRICES[mid][3]
+
     def test_missing_database_skips(self):
         env = {
             "OPENCODE_DB": str(self.db) + ".missing",
@@ -98,23 +107,46 @@ class TestCheckUsage(unittest.TestCase):
 
     def test_warn_at_75_pct(self):
         now = int(time.time() * 1000)
-        # Each session is $1.20; ten spread over 27 days total 80% of $15.
-        self.add([("glm-5.3", 857142, now - i * 3 * 86400 * 1000) for i in range(10)])
+        # Ten sessions over 27 days total 80% of the monthly limit.
+        each = self.monthly_limit("glm-5.3") * 0.80 / 10
+        self.add(
+            [
+                (
+                    "glm-5.3",
+                    self.tokens_for_usd("glm-5.3", each),
+                    now - i * 3 * 86400 * 1000,
+                )
+                for i in range(10)
+            ]
+        )
         code, out = self.run_check()
         self.assertEqual(code, 0)
         self.assertIn("usage check warning", out)
         self.assertIn("usage check clean", out)
 
     def test_fail_at_90_pct(self):
-        self.add([("glm-5.3", 10_000_000, int(time.time() * 1000))])
+        usd = self.monthly_limit("glm-5.3") * 0.95
+        self.add(
+            [("glm-5.3", self.tokens_for_usd("glm-5.3", usd), int(time.time() * 1000))]
+        )
         code, out = self.run_check()
         self.assertEqual(code, 1)
         self.assertIn("usage check FAILED", out)
 
     def test_warn_at_weekly_75_pct(self):
         now = int(time.time() * 1000)
-        # Three $2 sessions one day apart: $6 is 80% of the $7.50 weekly cap.
-        self.add([("glm-5.3", 1_428_571, now - i * 86400 * 1000) for i in range(3)])
+        # Three sessions one day apart total 80% of the 50% weekly cap.
+        each = self.monthly_limit("glm-5.3") * 0.50 * 0.80 / 3
+        self.add(
+            [
+                (
+                    "glm-5.3",
+                    self.tokens_for_usd("glm-5.3", each),
+                    now - i * 86400 * 1000,
+                )
+                for i in range(3)
+            ]
+        )
         code, out = self.run_check()
         self.assertEqual(code, 0)
         self.assertIn("usage check warning", out)
@@ -122,20 +154,31 @@ class TestCheckUsage(unittest.TestCase):
 
     def test_fail_at_weekly_90_pct(self):
         now = int(time.time() * 1000)
-        self.add([("glm-5.3", 1_428_571, now - i * 86400 * 1000) for i in range(4)])
+        each = self.monthly_limit("glm-5.3") * 0.50 * 0.80 / 3
+        self.add(
+            [
+                (
+                    "glm-5.3",
+                    self.tokens_for_usd("glm-5.3", each),
+                    now - i * 86400 * 1000,
+                )
+                for i in range(4)
+            ]
+        )
         code, out = self.run_check()
         self.assertEqual(code, 1)
         self.assertIn("usage check FAILED", out)
 
     def test_archive_rows_merged(self):
         now = int(time.time() * 1000)
+        usd = self.monthly_limit("glm-5.3") * 0.95
         usage_archive.append_rows(
             [
                 {
                     "time_created": now,
                     "time_updated": now,
                     "model": "glm-5.3",
-                    "tokens_input": 10_000_000,
+                    "tokens_input": self.tokens_for_usd("glm-5.3", usd),
                     "tokens_output": 0,
                     "tokens_cache_read": 0,
                 }

@@ -2,7 +2,7 @@
 description: Red-team reviewer that attacks handoffs, plans, diffs, and claims for
   fake progress before they are trusted.
 mode: subagent
-model: opencode-go/glm-5.3-flash
+model: opencode-go/kimi-k3.1-pro
 options:
   reasoningEffort: max
 permission:

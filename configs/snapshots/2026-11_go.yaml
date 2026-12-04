@@ -1,0 +1,84 @@
+# Snapshot of active model profile: go (snapshot month 2026-11).
+# Kept active in models.yaml and installed; this is a reference copy.
+
+go:
+  label: OpenCode Go
+  # go: OpenCode Go plan, $10/mo. Two models only: deepseek-v4.1-flash
+  # on the high-volume and high-stakes seats, glm-5.3-flash on the review
+  # layer (claim-critic, referee) and the prose/vision seats (wordsmith,
+  # phraser, visual-critic). Allowances are per-model
+  # MONTHLY DOLLAR amounts, not request counts or credits; each model
+  # splits 20% per 5h, 50% weekly, 100% monthly. Allowances used here:
+  # deepseek-v4.1-flash $100, glm-5.3-flash $60. Measured
+  # 2026-10-18..2026-11-01 on this machine: 491 DeepSeek sessions, 30.6M
+  # input cache-miss, 1428M cached, 12.07M output+reasoning, $16.12 over
+  # 13.78 days = ~$35/mo projected, 35% of the $100 allowance; cache hit
+  # rate 97.8%, so cached reads dominate token count. The operator is the
+  # cost center (chief $7.11 recorded over 130 sessions; DeepSeek total
+  # $16.12 over 491 sessions across 13.8 days) and its context is re-read
+  # every turn, so the high-volume and high-stakes seats stay on
+  # deepseek-v4.1-flash: largest allowance ($100) and cheapest cached
+  # read ($0.003/1M). glm-5.3-flash is NOT for volume seats: its cached
+  # read is $0.03/1M, 10x DeepSeek, and on the measured mix
+  # all-GLM-5.3-Flash would cost ~$116/mo against its $60 allowance; it
+  # serves only low-turn, capability-motivated seats (native multimodal
+  # visual-critic, short phraser riffing, wordsmith prose). Chief plus
+  # builder still dominate at about $33/mo of a ~$65/mo notional workload.
+  #
+  # glm-5.3 was removed from this profile on 2026-11-01. Measured, the
+  # referee seat on glm-5.3 was $6.95/mo, 46.3% of the $15 pool; on
+  # glm-5.3-flash it is $0.78/mo, 1.3% of the $60 pool, and the whole
+  # flash pool becomes $4.29/mo at 7.1% of $60 (14.3% at 2x). On a flat
+  # $10 plan the flagship bought allowance headroom, not cash: $6.17/mo
+  # of a pool the profile otherwise did not touch, plus an unmeasured
+  # quality delta on a seat whose work is rubric-following against a
+  # written convergence predicate. Removing it does not change the real
+  # 2x risk, because DeepSeek is the binding pool at 92.6% of $100 at 2x
+  # burn. Accepted cost: the review layer is now single-family, so a
+  # failure mode shared by the GLM-5.3-Flash family passes both gates
+  # (critique ledger C-20261101-12). The referee's suppressive failure
+  # mode, a false CONVERGED that never reaches the human, is the one
+  # reason to revisit.
+  #
+  # claim-critic moved to glm-5.3-flash because keeping both review seats
+  # on glm-5.3 measured 106.6% of the $15 pool at last month's burn, which
+  # would have blocked the review layer late in the month; on flash it is
+  # about $1.0/mo against the shared $60 pool.
+  # Reviewed 2026-11-01: option C measured 46% of the $15 pool at last
+  # month's burn and 92.8% at 2x burn, with the worst 5-hour window at 91%
+  # of the $3 cap at 2x; removing glm-5.3 retires that leg, and the usage
+  # gate added in scripts/check_usage.py stays as the mitigation.
+  # claim-critic's contract pins reasoningEffort max; the flash critic is a
+  # deliberate, reviewed trade against the goal of never exceeding a
+  # monthly allowance, to be revisited against its measured miss rate.
+  # code-locator and context-curator briefly ran mimo-v2.6-flash for cost
+  # (cheapest output in the tier, $0.28/1M, plus a second allowance pool)
+  # and were reverted to deepseek-v4.1-flash on security grounds:
+  # code-locator has edit: deny but reads arbitrary untrusted repo content
+  # and its path:line output is trusted by the operator, making it the
+  # highest prompt-injection surface in the roster, while context-curator
+  # has edit: allow plus bash and writes the memory index and instruction
+  # docs that load into every future session, a persistence vector for
+  # planted instructions. Those two seats are the worst places for the
+  # least-vetted model, and the saving was roughly $2 to $3 per month
+  # against a $100 allowance running at ~35%, so the trade was not worth
+  # it. Extra Usage is off, so a drained pool blocks; the fallback is
+  # switching the affected seat to deepseek-v4.1-flash. Go requires
+  # Region = Global in Console privacy settings or DeepSeek V4.1 Flash
+  # stays blocked.
+  roles:
+    chief: opencode-go/deepseek-v4.1-flash
+    verifier: opencode-go/deepseek-v4.1-flash
+    builder: opencode-go/deepseek-v4.1-flash
+    system-fixer: opencode-go/deepseek-v4.1-flash
+    external-researcher: opencode-go/deepseek-v4.1-flash
+    redteamer: opencode-go/deepseek-v4.1-flash
+    visual-builder: opencode-go/deepseek-v4.1-flash
+    claim-critic: opencode-go/glm-5.3-flash
+    referee: opencode-go/glm-5.3-flash
+    wordsmith: opencode-go/glm-5.3-flash
+    phraser: opencode-go/glm-5.3-flash
+    visual-critic: opencode-go/glm-5.3-flash
+    code-locator: opencode-go/deepseek-v4.1-flash
+    context-curator: opencode-go/deepseek-v4.1-flash
+

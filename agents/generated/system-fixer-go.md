@@ -2,7 +2,7 @@
 description: Repairs the agent system itself (configs, hooks, instruction docs) and
   runs improvement mode for recurring failures.
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash
+model: opencode-go/kimi-k3.1-pro
 options:
   reasoningEffort: high
 permission:

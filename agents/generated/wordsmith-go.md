@@ -2,7 +2,7 @@
 description: Communicative-language specialist for formal writing, messages, speeches,
   and talking points in an American Millennial voice.
 mode: subagent
-model: opencode-go/glm-5.3-flash
+model: opencode-go/kimi-k3.1-pro
 options:
   reasoningEffort: high
 permission:

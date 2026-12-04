@@ -2,7 +2,7 @@
 description: Read-only convergence gate that classifies ledger findings as settled-by-evidence
   or human-only and emits the minimal walkthrough agenda.
 mode: subagent
-model: opencode-go/glm-5.3-flash
+model: opencode-go/kimi-k3.1-pro
 options:
   reasoningEffort: max
 permission:

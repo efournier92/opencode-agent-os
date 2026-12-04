@@ -4,8 +4,10 @@
 # model id -> (input, output, cached, monthly_limit) per 1M tokens.
 PRICES = {
     "deepseek-v4.1-flash": (0.15, 0.60, 0.003, 100),
-    "glm-5.3": (1.40, 4.40, 0.26, 15),
+    "glm-5.3": (1.40, 4.40, 0.26, 200),
     "glm-5.3-flash": (0.15, 0.50, 0.03, 60),
+    "kimi-k3.1-pro": (2.00, 10.00, 0.20, 60),
+    "gemini-4-argon": (4.00, 20.00, 0.20, 30),
 }
 
 # Historical name kept so callers can import either spelling.
