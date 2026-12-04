@@ -160,7 +160,7 @@ See [`INSTALL.md`](INSTALL.md) for the manual steps and the per-project install.
 | `burn-session` | Delete the current session from local history once you quit, after confirming. Session-only. |
 | `prune-sessions` | Delete session families idle past 7 days, revoke their shares, and vacuum the database once OpenCode exits. |
 
-### `commands/` (4 Commands)
+### `commands/` (5 Commands)
 
 - User-invoked slash commands. Unlike a skill, a command adds no model context until you type it.
 
@@ -169,6 +169,7 @@ See [`INSTALL.md`](INSTALL.md) for the manual steps and the per-project install.
 | `/engineer-prompt` | Turn a messy idea into a destination-shaped, grounded, verifiable prompt. |
 | `/fix-bug` | Reproduce a bug, fix it red-green, and prove the fix. |
 | `/redteam` | Pressure-test a goal through adversarial lenses, converge on evidence, walk through only human-only decisions. |
+| `/maintain-system` | Run the user-selected hygiene and repair sweep over the installed config. |
 | `/photo-generator` | Set up and run AI image generation (local ComfyUI/SDXL or hosted API) for identity-consistent images. |
 
 ## Releases

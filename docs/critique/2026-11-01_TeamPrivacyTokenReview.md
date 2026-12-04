@@ -27,7 +27,7 @@
   - rebuttal | addressed | verified by node classify | six of six bypass forms now BLOCKED
 - C-20261101-13 | 2026-11-01 | correctness | medium | high | addressed | ship-changes claimed the guard blocks rebase and force-push, which it did not | skills/ship-changes/SKILL.md:75
 - C-20261101-14 | 2026-11-01 | maintainability | medium | high | addressed | INSTALL said 2 commands, the installer ships 4 | INSTALL.md:9
-- C-20261101-15 | 2026-11-01 | maintainability | medium | high | addressed | Doctrine text contradicted the go assignment, and 56 generated agents churn on most commits | models.yaml:144
+- C-20261101-15 | 2026-11-01 | maintainability | medium | high | addressed | Doctrine text contradicted the go assignment, and 56 generated agents churn on most commits | models.yaml:105
 - C-20261101-16 | 2026-11-01 | maintainability | low | high | addressed | AGENTS.md assigned project edits to subagents but chief grants edit allow, so no permission enforced the split | AGENTS.md:9
 - C-20261101-17 | 2026-11-01 | compliance | medium | high | addressed | Snapshot store outlived burn, opt-in gc now removes only unreferenced snapshot dirs | scripts/snapshot_gc.py
 - C-20261101-18 | 2026-11-01 | compliance | low | high | addressed | README exposed subscription terms and expiry dates, now generalized to provider-level facts | README.md:43

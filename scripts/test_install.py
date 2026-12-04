@@ -39,6 +39,12 @@ class TestInstall(unittest.TestCase):
                 len(list((root / "agents").glob("*.md"))), expected_agent_count()
             )
             self.assertEqual(len(list((root / "skills").glob("*/SKILL.md"))), 14)
+            self.assertTrue((root / "maintain-tasks.yaml").is_file())
+            self.assertEqual(
+                (root / "maintain-tasks.yaml").read_bytes(),
+                (REPO / "templates" / "maintain-tasks.yaml").read_bytes(),
+            )
+            self.assertTrue((root / "scripts" / "check_maintain_tasks.py").is_file())
             for name in ("engineer-prompt.md", "fix-bug.md"):
                 self.assertEqual(
                     (root / "commands" / name).read_bytes(),
@@ -78,6 +84,7 @@ class TestInstall(unittest.TestCase):
             )
             (root / "opencode.jsonc").write_text('{"model": "custom/x"}')
             (root / "models.yaml").write_text("# custom\n")
+            (root / "maintain-tasks.yaml").write_text("# custom tasks\n")
             (root / "commands").mkdir()
             (root / "commands" / "mine.md").write_text("# mine\n")
 
@@ -90,6 +97,7 @@ class TestInstall(unittest.TestCase):
             self.assertEqual(keybinds["agent_cycle_reverse"], "none")
             self.assertIn("custom/x", (root / "opencode.jsonc").read_text())
             self.assertIn("# custom", (root / "models.yaml").read_text())
+            self.assertIn("# custom tasks", (root / "maintain-tasks.yaml").read_text())
             self.assertIn("# mine", (root / "commands" / "mine.md").read_text())
             self.assertTrue((root / "commands" / "engineer-prompt.md").is_file())
             self.assertTrue((root / "commands" / "fix-bug.md").is_file())

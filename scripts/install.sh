@@ -45,7 +45,7 @@ echo "config: $CFG"
 echo "backup: $bak"
 
 # 1. Back up anything we replace.
-for item in agents skills plugins commands AGENTS.md models.yaml opencode.jsonc opencode.json tui.json; do
+for item in agents skills plugins commands AGENTS.md models.yaml maintain-tasks.yaml opencode.jsonc opencode.json tui.json; do
   if [ -e "$CFG/$item" ]; then
     cp -R "$CFG/$item" "$bak/$item"
   fi
@@ -68,6 +68,15 @@ if [ -d "$REPO/commands" ]; then
     rm -f "$CFG/commands/$stale"
   done
   cp -R "$REPO"/commands/. "$CFG/commands/"
+fi
+
+# 2d. Installed checker for the maintain-system command. A config tree has no
+#     docs/discovery or docs/critique, so the source check.sh cannot run there;
+#     install only the self-contained task validator the command needs. Skip a
+#     self-copy when $CFG/scripts is a symlink to the repo, which would error.
+mkdir -p "$CFG/scripts"
+if ! cmp -s "$REPO/scripts/check_maintain_tasks.py" "$CFG/scripts/check_maintain_tasks.py"; then
+  cp "$REPO/scripts/check_maintain_tasks.py" "$CFG/scripts/"
 fi
 
 # 2c. On-demand rulebook references linked from AGENTS.md.
@@ -93,6 +102,14 @@ if [ -f "$CFG/models.yaml" ]; then
   echo "kept existing models.yaml"
 else
   cp "$REPO/models.yaml" "$CFG/models.yaml"
+fi
+
+# 4b. maintain-tasks.yaml: seed a fresh install from the template, never
+#     overwrite a customized copy.
+if [ -f "$CFG/maintain-tasks.yaml" ]; then
+  echo "kept existing maintain-tasks.yaml"
+else
+  cp "$REPO/templates/maintain-tasks.yaml" "$CFG/maintain-tasks.yaml"
 fi
 
 # 5. Active config: seed only when absent. An existing config may hold providers,

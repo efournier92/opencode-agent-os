@@ -66,6 +66,13 @@ def main():
     if repo_agents.is_file() and installed.is_file():
         if repo_agents.read_bytes() != installed.read_bytes():
             problems.append(f"DIFFERS {installed}")
+    repo_checker = REPO / "scripts" / "check_maintain_tasks.py"
+    installed_checker = CFG / "scripts" / "check_maintain_tasks.py"
+    if repo_checker.is_file():
+        if not installed_checker.is_file():
+            problems.append(f"MISSING {installed_checker} (repo {repo_checker})")
+        elif repo_checker.read_bytes() != installed_checker.read_bytes():
+            problems.append(f"DIFFERS {installed_checker}")
     for line in problems:
         print(line)
     if problems:

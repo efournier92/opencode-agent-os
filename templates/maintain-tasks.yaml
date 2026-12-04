@@ -1,0 +1,13 @@
+# maintain-system task set.
+# Toggle a task true (run it) or false (skip it). Unknown names are refused.
+# This seeds once to ~/.config/opencode/maintain-tasks.yaml; reinstall never overwrites it.
+tasks:
+  health_suite: true      # run the project's automated eval/health-check suite
+  session_prune: true     # apply the 7-day session retention policy
+  instruction_docs: true  # instruction-doc drift across every level
+  memory_index: true      # memory index rot check
+  handoffs: true          # delete handoffs past age once their work shipped
+  discovery_index: true   # discovery index hygiene where a repo opted in
+  repo_skills: true       # repo-local skill and canonical-layout check
+  growth_flags: true      # instruction-file size and token-weight warnings
+  fixer: true             # route confirmed faults or recurrences to system-fixer

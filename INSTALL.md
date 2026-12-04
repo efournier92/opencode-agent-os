@@ -6,7 +6,7 @@ Install this plugin into OpenCode so the multi-agent system is available in ever
 
 - Generated per-profile agents in `agents/generated/` to `<config-dir>/agents/`
 - **14 skills** in `skills/` to `<config-dir>/skills/`
-- **4 commands** in `commands/` to `<config-dir>/commands/`
+- **5 commands** in `commands/` to `<config-dir>/commands/`
 - **Shared rulebook** `AGENTS.md` to `~/.config/opencode/AGENTS.md` (global) or `<project-root>/AGENTS.md` (per-project)
 - **Rulebook references** `docs/rulebook/` to `<config-dir>/docs/rulebook/`, linked from `AGENTS.md` and read on demand
 - **OpenCode config** `opencode.json.sample`: seeded on a fresh install, or its plugin-managed keys merged into an existing `~/.config/opencode/opencode.json` or `opencode.jsonc` (see Managed Config Keys).
@@ -210,7 +210,7 @@ To change model IDs later, edit the repo's `models.yaml`, run `python3 scripts/a
 6. Verify:
    - Run `/agents` in the TUI; expect `chief-ds`, `chief-glm`, `chief-local`, `chief-go`, plus all installed subagents.
    - Check the `skill` tool description; it should list all 14 skills.
-   - Type `/` in the TUI; expect the `engineer-prompt`, `fix-bug`, `redteam`, and `photo-generator` commands.
+   - Type `/` in the TUI; expect the `engineer-prompt`, `fix-bug`, `redteam`, `maintain-system`, and `photo-generator` commands.
    - Start a new session; it should begin as `chief-go`; press Shift+Tab to cycle to `chief-ds`, `chief-glm`, and `chief-local`.
 
 ## Per-Project Install

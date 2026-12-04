@@ -15,6 +15,9 @@ cd "$REPO"
 echo "== doc budget =="
 python3 scripts/test_doc_budget.py
 
+echo "== maintain tasks =="
+python3 scripts/check_maintain_tasks.py
+
 echo "== generated agents =="
 python3 scripts/apply-models.py --check
 

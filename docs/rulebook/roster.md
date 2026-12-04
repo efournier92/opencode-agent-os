@@ -43,4 +43,5 @@ The live crew and skills are also listed by the `task` and `skill` tools; this t
 | `commands/engineer-prompt.md` | command | user-invoked prompt engineering; adds no model context until run |
 | `commands/fix-bug.md` | command | red-green bug-fix loop: reproduce, fix via `builder`, prove via `verifier`; explicit-invocation only |
 | `commands/redteam.md` | command | pressure-tests a goal through `redteam`; explicit-invocation only |
+| `commands/maintain-system.md` | command | runs the user-selected maintain-system cleanup via `context-curator` and a gated `system-fixer`; explicit-only |
 | `commands/photo-generator.md` | command | sets up and runs the image-generation pipeline; explicit-invocation only |
