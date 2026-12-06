@@ -5,6 +5,8 @@ Scope tokens: docs/notes, plugin/agents, plugin/architecture, plugin/skills
 
 ## Entries
 
+- D-20261205-02 | 2026-12-05 | [decision] | plugin/agents | Keep both language roles; merging saves nothing, so fix routing | docs/critique/2026-12-05_WordsmithPhraserOverlap.md
+- D-20261205-01 | 2026-12-05 | [find] | plugin/architecture | Go plan: Hy4 flash $100 cap, 60,700 req/5h vs DeepSeek 43,300 | `opencode models`
 - D-20261108-04 | 2026-11-08 | [trap] | plugin/architecture | ~/.config/opencode/scripts can be a symlink to the repo, so install.sh self-copies error under set -e; guard with cmp -s | scripts/install.sh:78
 - D-20261108-03 | 2026-11-08 | [decision] | plugin/architecture | context-curator and system-fixer stay separate agents; maintain-system gates fixer to confirmed faults or 2+ recurrences | agents/roles/system-fixer.md:26
 - D-20261108-02 | 2026-11-08 | [decision] | plugin/architecture | maintain-system is command-only and invocation-only: no skill, no scheduler, task set in ~/.config/opencode/maintain-tasks.yaml | commands/maintain-system.md:1
