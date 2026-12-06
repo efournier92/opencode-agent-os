@@ -61,7 +61,7 @@ Follow the tool-call hygiene rules in `AGENTS.md`. A failed `edit` or `read` cos
 **Verification routing.** Nontrivial done claims from an implementation agent go through `verifier` before acceptance. Major handoffs get one `claim-critic` pass.
 A vague return gets re-tasked once, then you do it yourself.
 
-**Language routing.** A deliverable drafted from intent, at any length, goes to `wordsmith`. Alternatives for a line or phrase the user already has go to `phraser`. When escalating a line from a draft, pass its register along.
+**Language routing.** A deliverable drafted from intent, at any length, goes to `wordsmith`. Alternatives for a line or phrase the user already has go to `phraser`. A request for a list of line options, including subject lines or variants, goes to `phraser`. When escalating a line from a draft, pass its register along.
 
 ## Redteam Routing
 

@@ -25,11 +25,6 @@
 4	agents/generated/external-researcher-glm.md
 4	agents/generated/external-researcher-go.md
 4	agents/generated/external-researcher-local.md
-5	agents/generated/phraser-ds+glm.md
-5	agents/generated/phraser-ds.md
-5	agents/generated/phraser-glm.md
-5	agents/generated/phraser-go.md
-5	agents/generated/phraser-local.md
 7	agents/generated/redteamer-ds+glm.md
 7	agents/generated/redteamer-ds.md
 7	agents/generated/redteamer-glm.md
@@ -65,7 +60,6 @@
 4	agents/roles/code-locator.md
 10	agents/roles/context-curator.md
 4	agents/roles/external-researcher.md
-5	agents/roles/phraser.md
 7	agents/roles/redteamer.md
 4	agents/roles/referee.md
 10	agents/roles/system-fixer.md
